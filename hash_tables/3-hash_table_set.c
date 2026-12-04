@@ -1,34 +1,28 @@
-#include "hash_tables.h"
+#include <stdlib.h>
 #include <string.h>
+#include "hash_tables.h"
+
 /**
- * 
- * 
+ * hash_table_set - adds or updates an element in a hash table
+ * @ht: the hash table
+ * @key: the key (cannot be an empty string)
+ * @value: the value associated with the key
+ *
+ * Return: 1 if it succeeded, 0 otherwise
  */
 int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 {
-    unsigned long int index;
-    hash_node_t *tmp, *new_node;
-    char *value_copy;
+	unsigned long int index;
+	hash_node_t *tmp, *new_node;
+	char *value_copy;
 
-    if (ht == NULL || value == NULL)
-    {
-        return (0);
-    }
-
-    if ( key == NULL || key[0] == '\0')
-    {
-        return (0);
-    }
-
-  
-
-    value_copy = strdup(value);
+	if (ht == NULL || key == NULL || key[0] == '\0' || value == NULL)
+		return (0);
+	value_copy = strdup(value);
 	if (value_copy == NULL)
 		return (0);
-
 	index = key_index((const unsigned char *)key, ht->size);
 	tmp = ht->array[index];
-
 	while (tmp != NULL)
 	{
 		if (strcmp(tmp->key, key) == 0)
@@ -39,8 +33,7 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 		}
 		tmp = tmp->next;
 	}
-
-    new_node = malloc(sizeof(hash_node_t));
+	new_node = malloc(sizeof(hash_node_t));
 	if (new_node == NULL)
 	{
 		free(value_copy);
