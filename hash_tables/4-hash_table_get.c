@@ -1,11 +1,14 @@
-#include "hash_tables.h"
 #include <string.h>
+#include "hash_tables.h"
+
 /**
- * 
- * 
+ * hash_table_get - retrieves a value associated with a key
+ * @ht: the hash table to look into
+ * @key: the key to look for
+ *
+ * Return: the value associated with the element, or NULL if key not found
  */
 char *hash_table_get(const hash_table_t *ht, const char *key)
-
 {
 	unsigned long int index;
 	hash_node_t *tmp;
@@ -25,3 +28,5 @@ char *hash_table_get(const hash_table_t *ht, const char *key)
 
 	return (NULL);
 }
+
+
