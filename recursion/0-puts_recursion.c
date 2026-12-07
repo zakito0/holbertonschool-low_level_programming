@@ -1,9 +1,8 @@
 #include "main.h"
 
 /**
- * _puts_recursion - a Function that prints a string 
+ * _puts_recursion - prints a string, followed by a new line
  * @s: pointer to the string to print
- * Return: Description of the return value.
  */
 void _puts_recursion(char *s)
 {
@@ -12,6 +11,7 @@ void _puts_recursion(char *s)
 		_putchar('\n');
 		return;
 	}
+
 	_putchar(*s);
 	_puts_recursion(s + 1);
 }
