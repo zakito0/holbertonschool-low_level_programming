@@ -14,7 +14,7 @@ void close_fd(int fd)
 }
 
 /**
- * copy_content - reads from fd_from and writes to fd_to in chunks of 1024 bytes
+ * copy_content - reads from fd_from and writes to fd_to in chunks of 1024 by
  * @fd_from: source file descriptor
  * @fd_to: destination file descriptor
  * @file_from: source filename (for error messages)
